@@ -1,0 +1,122 @@
+/* ===== Página compacta y centrada ===== */
+.page-hero{
+  background: var(--primary-dark);
+  color: #fff;
+  text-align: center;
+  padding: 1.3rem 1rem 1.5rem;
+}
+.page-main{
+  background:#fff; color:var(--text-dark);
+  padding: 1rem 1rem 1.8rem;
+}
+.page-main .container{ max-width: 980px; margin: 0 auto; }
+.semaforo-section{ display:grid; gap: 1rem; }
+
+/* ===== Grid con áreas: arriba (light | panel), abajo (image) ===== */
+.semaforo-layout{
+  display: grid;
+  grid-template-columns: minmax(130px, 180px) minmax(380px, 1fr);
+  grid-template-areas:
+    "light panel"
+    "image image";
+  gap: 1rem 1.25rem;
+  align-items: center;
+}
+
+/* En móviles: todo en columna (light → panel → image) */
+@media (max-width: 860px){
+  .semaforo-layout{
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "light"
+      "panel"
+      "image";
+    gap: 1rem;
+    justify-items: center;
+  }
+}
+
+/* ===== Semáforo ===== */
+.traffic-wrap{
+  grid-area: light;
+  display: grid; place-items: center;
+  transform: scale(.9);
+  transform-origin: top center;
+  margin: 0;
+}
+.traffic-stem{
+  width: 12px; height: 54px;
+  background: linear-gradient(180deg,#545454,#3a3a3a);
+  border-radius: 6px; margin-bottom: 8px;
+}
+.traffic-light{
+  width: clamp(120px, 26vw, 170px);
+  background: linear-gradient(180deg, #1f1f1f, #2a2a2a 25%, #1b1b1b);
+  border: 2px solid rgba(0,0,0,.55);
+  border-radius: 16px;
+  padding: 10px;
+  display: grid; grid-template-rows: repeat(3, 1fr); gap: 10px;
+  box-shadow: 0 12px 28px rgba(0,0,0,.25), inset 0 2px 0 rgba(255,255,255,.08), inset 0 -2px 0 rgba(0,0,0,.4);
+  position: relative; isolation: isolate;
+}
+.traffic-visor{ position:absolute; inset:0; border-radius:16px; pointer-events:none; box-shadow: inset 0 18px 26px rgba(255,255,255,.04); }
+.bulb{
+  width:100%; aspect-ratio:1/1; border-radius:999px;
+  border:2px solid rgba(0,0,0,.7); background:#111; box-shadow: inset 0 10px 22px rgba(0,0,0,.65);
+  cursor:pointer; outline:none; transition: transform .12s ease;
+}
+.bulb:hover{ transform: translateY(-1px); }
+.bulb--red{    background: radial-gradient(35% 35% at 50% 45%, rgba(255,77,77,.06), transparent 60%), #111; }
+.bulb--yellow{ background: radial-gradient(35% 35% at 50% 45%, rgba(255,230,92,.08), transparent 60%), #111; }
+.bulb--green{  background: radial-gradient(35% 35% at 50% 45%, rgba(80,230,150,.08), transparent 60%), #111; }
+.bulb.is-on.bulb--red{
+  background: radial-gradient(35% 35% at 50% 45%, #ff6b6b, #b32b2b 60%);
+  box-shadow: 0 0 18px rgba(255,71,71,.55), 0 0 42px rgba(255,71,71,.35), inset 0 -6px 22px rgba(0,0,0,.4);
+}
+.bulb.is-on.bulb--yellow{
+  background: radial-gradient(35% 35% at 50% 45%, #ffe16a, #c7a735 60%);
+  box-shadow: 0 0 18px rgba(255,209,71,.55), 0 0 42px rgba(255,209,71,.35), inset 0 -6px 22px rgba(0,0,0,.4);
+}
+.bulb.is-on.bulb--green{
+  background: radial-gradient(35% 35% at 50% 45%, #63f5a9, #2e9d66 60%);
+  box-shadow: 0 0 18px rgba(71,255,159,.55), 0 0 42px rgba(71,255,159,.35), inset 0 -6px 22px rgba(0,0,0,.4);
+}
+
+/* ===== Texto (panel) al lado ===== */
+.info-side{
+  grid-area: panel;
+  width: 100%;
+}
+.panel{
+  background: transparent; border: 0; box-shadow: none;
+  padding: .1rem .25rem;
+}
+.risk-title{
+  margin: 0 0 .35rem 0;
+  font-weight: 900; letter-spacing: .3px;
+}
+.risk-title--red{ color:#e74c3c; }
+.risk-title--yellow{ color:#c9a70d; }
+.risk-title--green{ color:#2ecc71; }
+.panel p{ margin:.1rem 0 .45rem; line-height:1.6; }
+.panel ul{ margin-top:.2rem; padding-left:1.1rem; }
+.panel ul li{ margin:.14rem 0; }
+
+/* ===== Foto debajo (tal cual JPEG, sin recorte) ===== */
+.risk-photo{
+  grid-area: image;
+  display: block;
+  width: auto;          /* respeta ancho natural */
+  height: auto;         /* respeta alto natural */
+  max-width: 100%;      /* no se sale del contenedor */
+  object-fit: contain;  /* por si en algún momento se fija alto */
+  margin: .25rem auto 0;
+  border-radius: 12px;  /* suave */
+  box-shadow: 0 6px 18px rgba(0,0,0,.05); /* muy sutil */
+}
+
+/* Acciones */
+.page-actions{
+  display:flex; gap:.75rem; justify-content:center;
+  margin: 1rem auto 0;
+}

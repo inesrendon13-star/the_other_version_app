@@ -1,0 +1,214 @@
+/* Hereda variables y tipografías desde base.css */
+
+/* ===== Portada de sección (morado oscuro, limpio) ===== */
+.page-hero{
+  background: var(--primary-dark);
+  color: #fff;
+  padding: 48px 16px 56px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-hero__inner{
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .75rem;
+  animation: fadeIn .6s ease-out both;
+}
+
+.page-hero__logo{
+  width: clamp(120px, 20vw, 180px);
+  height: auto;
+  filter: drop-shadow(0 10px 28px rgba(0,0,0,.25));
+  animation: scaleIn .5s ease-out .05s both;
+}
+
+.page-hero__title{
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+  margin-top: .25rem;
+  animation: titleDrop .7s cubic-bezier(.19,.8,.25,1) .12s both;
+}
+
+.page-hero__subtitle{
+  font-size: 1.05rem;
+  font-weight: 600;
+  opacity: 0.95;
+  animation: fadeIn .6s ease .2s both;
+}
+
+/* ===== Sección principal ===== */
+.page-main{
+  background: var(--bg-white);
+  color: var(--text-dark);
+  padding: 3rem 1rem 4rem;
+}
+
+/* Kicker INSPIRACIÓN en estilo del home */
+.inspiration-kicker{
+  font-size: clamp(1.6rem, 4.5vw, 2.4rem);
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0 auto 1.75rem;
+  text-align: center;
+
+  /* Gradiente en texto con compatibilidad */
+  background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  text-shadow: 0 4px 20px rgba(0,0,0,.18);
+  animation: fadeIn .6s ease .15s both;
+}
+
+/* Grid de tarjetas (responsivo) */
+.obj-grid{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  max-width: 980px;
+  margin: 0 auto;
+}
+@media (min-width: 900px){
+  .obj-grid{
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+}
+
+/* Tarjeta elegante con detalles y animaciones escalonadas */
+.obj-card{
+  position: relative;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 14px;
+  padding: 1.6rem 1.4rem 1.8rem;
+  box-shadow: 0 10px 28px rgba(0,0,0,.06);
+  overflow: hidden;
+
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeUp .55s ease forwards;
+}
+.obj-card:nth-child(1){ animation-delay: .15s; }
+.obj-card:nth-child(2){ animation-delay: .25s; }
+
+/* Badge numérico */
+.obj-card__badge{
+  position: absolute;
+  top: 14px; left: 14px;
+  width: 36px; height: 36px;
+  display: grid; place-items: center;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 800;
+  border-radius: 50%;
+  box-shadow: 0 10px 24px rgba(108,63,160,.25);
+}
+
+/* Título de la tarjeta */
+.obj-card__title{
+  color: var(--primary-dark);
+  font-size: 1.3rem;
+  font-weight: 900;
+  margin: .25rem 0 0.75rem 56px; /* deja hueco para el badge */
+  letter-spacing: .2px;
+}
+
+/* Texto */
+.obj-card__text{
+  color: var(--text-dark);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-left: 56px;  /* alinear con el título */
+}
+
+/* Acciones */
+.obj-actions{
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  justify-content: center;
+  margin: 2rem auto 0;
+  max-width: 980px;
+
+  opacity: 0;
+  transform: translateY(8px);
+  animation: fadeUp .5s ease .35s both;
+}
+.obj-btn{
+  display: inline-block;
+  padding: .8rem 1.25rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 800;
+  background: var(--primary);
+  color: #fff;
+  border: 2px solid var(--primary);
+  transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+}
+.obj-btn:hover,
+.obj-btn:focus{
+  transform: translateY(-2px);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.obj-btn--accent{
+  background: #fff;
+  color: var(--primary);
+  border-color: #fff;
+}
+.obj-btn--accent:hover,
+.obj-btn--accent:focus{
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* Footer local (opcional, usa tu footer global si prefieres) */
+.page-footer{
+  background: var(--primary-dark);
+  color: #fff;
+  text-align: center;
+  padding: 1.6rem 1rem 2rem;
+  font-size: .95rem;
+}
+
+/* ===== Animaciones reutilizadas (coherentes con base.css) ===== */
+@keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+@keyframes fadeUp{
+  from{ opacity:0; transform: translateY(10px); }
+  to  { opacity:1; transform: translateY(0); }
+}
+@keyframes titleDrop{
+  0%   { opacity:0; transform: translateY(-12px); }
+  100% { opacity:1; transform: translateY(0); }
+}
+@keyframes scaleIn{
+  0%   { opacity:0; transform: scale(.96); }
+  100% { opacity:1; transform: scale(1); }
+}
+
+/* Respeta preferencias de movimiento reducido */
+@media (prefers-reduced-motion: reduce){
+  .page-hero__inner,
+  .page-hero__logo,
+  .page-hero__title,
+  .page-hero__subtitle,
+  .obj-card,
+  .obj-actions{
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

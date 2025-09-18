@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ title or "Semáforo · THE OTHER VERSION" }}</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='base.css', v=9) }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='semaforo.css', v=9) }}" />
+</head>
+<body>
+
+  <!-- Portada -->
+  <header class="page-hero" role="banner" aria-label="Semáforo del modelo">
+    <div class="page-hero__inner">
+      <h1 class="page-hero__title">Semáforo</h1>
+      <p class="page-hero__subtitle">Toca una luz para ver qué significa cada nivel.</p>
+    </div>
+  </header>
+
+  <main class="page-main" role="main">
+    <div class="container">
+
+      <section class="semaforo-section">
+        <!-- Layout en grid: arriba 2 columnas (semaforo | texto), abajo 1 columna (imagen) -->
+        <div class="semaforo-layout">
+          <!-- Semáforo (columna izquierda) -->
+          <div class="traffic-wrap" style="grid-area: light;">
+            <div class="traffic-stem" aria-hidden="true"></div>
+
+            <div class="traffic-light" role="group" aria-label="Semáforo interactivo" id="semaforo">
+              <!-- ROJO -->
+              <button
+                class="bulb bulb--red"
+                id="bulb-red"
+                data-target="panel-red"
+                aria-label="Alto riesgo"
+                aria-expanded="false"
+              ></button>
+
+              <!-- AMARILLO -->
+              <button
+                class="bulb bulb--yellow"
+                id="bulb-yellow"
+                data-target="panel-yellow"
+                aria-label="Riesgo medio"
+                aria-expanded="false"
+              ></button>
+
+              <!-- VERDE -->
+              <button
+                class="bulb bulb--green"
+                id="bulb-green"
+                data-target="panel-green"
+                aria-label="Bajo riesgo"
+                aria-expanded="false"
+              ></button>
+
+              <div class="traffic-visor" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Texto al lado (columna derecha) -->
+          <div class="info-side" id="info-side" aria-live="polite" style="grid-area: panel;">
+            <article class="panel panel--empty" id="panel-empty">
+              <h3 class="risk-title">Selecciona un color</h3>
+              <p>Presiona una luz del semáforo para conocer el nivel y las recomendaciones.</p>
+            </article>
+
+            <article class="panel panel--red" id="panel-red" hidden>
+              <h3 class="risk-title risk-title--red">ROJO · ALTO RIESGO</h3>
+              <p>Probabilidad alta de exclusión digital (&ge; 66%).</p>
+              <ul>
+                <li>Menor alfabetización digital</li>
+                <li>Acceso desigual a TIC</li>
+                <li>Mayor posibilidad de sesgo algorítmico</li>
+              </ul>
+            </article>
+
+            <article class="panel panel--yellow" id="panel-yellow" hidden>
+              <h3 class="risk-title risk-title--yellow">AMARILLO · RIESGO MEDIO</h3>
+              <p>Probabilidad intermedia (33%–66%).</p>
+              <ul>
+                <li>Alfabetización digital media</li>
+                <li>Acceso desigual a TIC</li>
+                <li>Posibilidad media de sesgo algorítmico</li>
+              </ul>
+            </article>
+
+            <article class="panel panel--green" id="panel-green" hidden>
+              <h3 class="risk-title risk-title--green">VERDE · BAJO RIESGO</h3>
+              <p>Probabilidad baja (&le; 33%).</p>
+              <ul>
+                <li>Alta alfabetización digital</li>
+                <li>Mayor acceso o acceso entero a TIC</li>
+                <li>Menor posibilidad de sesgo algorítmico</li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- Foto abajo (oculta hasta elegir color) -->
+          <img
+            id="risk-photo"
+            class="risk-photo"
+            src=""
+            alt=""
+            hidden
+            decoding="async"
+            loading="lazy"
+            style="grid-area: image;"
+          />
+        </div>
+
+        <!-- Acciones -->
+        <div class="page-actions">
+          <a href="{{ url_for('home') }}" class="hero-btn">Volver al inicio</a>
+          <a href="{{ url_for('prueba') }}" class="hero-btn">Probar el modelo</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <p>&copy; 2025 THE OTHER VERSION · “Lo personal es político”.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      const lights = Array.from(document.querySelectorAll('.traffic-light .bulb'));
+      const panels = {
+        empty:  document.getElementById('panel-empty'),
+        red:    document.getElementById('panel-red'),
+        yellow: document.getElementById('panel-yellow'),
+        green:  document.getElementById('panel-green'),
+      };
+
+      // Foto por color (tal cual JPEG)
+      const photo = document.getElementById('risk-photo');
+      const photoMap = {
+        red:    { src: "{{ url_for('static', filename='images/PRAX_ROJO.jpeg') }}",    alt: "Alto riesgo (rojo)" },
+        yellow: { src: "{{ url_for('static', filename='images/MALU_AMARILLO.jpeg') }}", alt: "Riesgo medio (amarillo)" },
+        green:  { src: "{{ url_for('static', filename='images/NOELIA_VERDE.jpeg') }}",  alt: "Bajo riesgo (verde)" }
+      };
+
+      function clearAll() {
+        lights.forEach(b => {
+          b.classList.remove('is-on');
+          b.setAttribute('aria-expanded', 'false');
+        });
+        Object.values(panels).forEach(p => p.hidden = true);
+        if (photo) photo.hidden = true;
+      }
+
+      function showPanel(name) {
+        Object.entries(panels).forEach(([key, el]) => el.hidden = (key !== name));
+        if (photo) {
+          const cfg = photoMap[name];
+          if (cfg) {
+            photo.src = cfg.src;
+            photo.alt = cfg.alt;
+            photo.hidden = false;
+          } else {
+            photo.hidden = true;
+          }
+        }
+      }
+
+      function turnOn(btn) {
+        if (btn.classList.contains('is-on')) return; // se mantiene encendida hasta cambiar
+        clearAll();
+        btn.classList.add('is-on');
+        btn.setAttribute('aria-expanded', 'true');
+        const name = btn.getAttribute('data-target').split('-')[1]; // red/yellow/green
+        showPanel(name);
+      }
+
+      lights.forEach(btn => {
+        btn.addEventListener('click', () => turnOn(btn));
+        btn.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); turnOn(btn); }
+        });
+      });
+
+      // Estado inicial
+      showPanel('empty');
+
+      // Intro animada (no deja luz encendida)
+      ['bulb-red','bulb-yellow','bulb-green'].forEach((id, i) => {
+        setTimeout(() => {
+          const b = document.getElementById(id);
+          if (b) { b.classList.add('is-on'); setTimeout(() => b.classList.remove('is-on'), 520); }
+        }, i * 620);
+      });
+    })();
+  </script>
+</body>
+</html>

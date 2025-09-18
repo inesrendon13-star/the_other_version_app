@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ title or "Objetivo · THE OTHER VERSION" }}</title>
+
+  <!-- Estilos globales de tu sitio -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='base.css', v=9) }}" />
+  <!-- Estilos específicos para esta página -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='objetivo.css', v=1) }}" />
+</head>
+<body>
+
+  <!-- Portada de sección -->
+  <header class="page-hero" role="banner" aria-label="Encabezado de sección">
+    <div class="page-hero__inner">
+      <img
+        class="page-hero__logo"
+        src="/static/images/TOV_logo.png"
+        alt="Logo de THE OTHER VERSION"
+        width="220" height="220"
+        decoding="async" loading="eager"
+      />
+      <h1 class="page-hero__title">Objetivo</h1>
+      <p class="page-hero__subtitle">
+        Análisis con perspectiva de género para cerrar la brecha de conectividad.
+      </p>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="page-main" role="main">
+    <div class="container">
+
+      <!-- Grid de tarjetas -->
+    <section class="obj-section">
+    <div class="obj-grid">
+        <!-- Card 1: Descripción -->
+        <article class="obj-card">
+        <div class="obj-card__badge" aria-hidden="true">1</div>
+        <h3 class="obj-card__title">Descripción del proyecto</h3>
+        <p class="obj-card__text">
+            Se construyó un semáforo que indica el riesgo de exclusión digital femenina a partir
+            de los datos de la Encuesta Nacional sobre Disponibilidad y Uso de la Información en
+            los Hogares 2023 (ENDUTIH). Utilizando un modelo de Machine Learning, se
+            identificaron y cruzaron variables: demográficas, socioeconómicas y tecnológicas para
+            encontrar perfiles de mujeres en alto, medio y bajo riesgo de exclusión.
+        </p>
+        </article>
+
+        <!-- Card 2: Objetivo -->
+        <article class="obj-card">
+        <div class="obj-card__badge" aria-hidden="true">2</div>
+        <h3 class="obj-card__title">Objetivo</h3>
+        <p class="obj-card__text">
+            Medir la brecha de conectividad y visibilizar las barreras estructurales que afectan
+            a las mujeres. Con esta herramienta de análisis se podrán orientar políticas públicas
+            y estrategias de inclusión digital con perspectiva de género.
+        </p>
+        </article>
+    </div>
+    <div class="obj-actions">
+        <a href="{{ url_for('home') }}" class="obj-btn">Volver al inicio</a>
+        <a href="{{ url_for('insights') }}" class="obj-btn obj-btn--accent">Ver insights del modelo</a>
+    </div>
+    </section>
+
+    </div>
+  </main>
+
+  <!-- Pie -->
+  <footer class="page-footer" role="contentinfo">
+    <div class="container">
+      <p>2025 THE OTHER VERSION · “Lo personal es político”.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

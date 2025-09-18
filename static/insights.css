@@ -1,0 +1,156 @@
+/* Hereda variables de base.css */
+
+/* ===== Portada ===== */
+.page-hero{
+  background: var(--primary-dark);
+  color: #fff;
+  text-align: center;
+  padding: 2.25rem 1rem 2.75rem;
+}
+.page-hero__inner{ animation: fadeIn .5s ease both; }
+.page-hero__title{
+  font-weight: 900;
+  font-size: clamp(1.9rem, 5vw, 2.6rem);
+  margin-bottom: .25rem;
+}
+.page-hero__subtitle{ opacity: .9; }
+
+/* ===== Contenido ===== */
+.page-main{ background:#fff; color:var(--text-dark); padding: 2rem 1rem 3rem; }
+.insights-grid{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+@media (min-width: 980px){
+  .insights-grid{ grid-template-columns: 1fr 1fr; }
+}
+
+/* ===== Tarjeta de algoritmo ===== */
+.algo-card{
+  position: relative;
+  display: grid;
+  grid-template-columns: 140px 1fr;   /* icono más grande */
+  gap: 1.1rem;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 16px;
+  padding: 1.35rem 1.35rem 1.5rem;
+  box-shadow: 0 14px 30px rgba(0,0,0,.06);
+  overflow: hidden;
+
+  /* animación de entrada */
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeUp .55s ease forwards;
+}
+.algo-card:nth-child(1){ animation-delay: .10s; }
+.algo-card:nth-child(2){ animation-delay: .18s; }
+
+@media (max-width: 640px){
+  .algo-card{ grid-template-columns: 1fr; }
+}
+
+/* Borde decorativo con máscara — añade compatibilidad estándar */
+.algo-card::before{
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: 16px;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(108,63,160,.18), rgba(255,51,102,.18));
+
+  /* Estándar */
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+
+  /* Safari/WebKit */
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+
+  pointer-events: none;
+}
+
+/* ===== Columna de icono ===== */
+.algo-media{
+  display: grid; place-items: center; align-content: center;
+}
+.algo-icon{
+  width: clamp(96px, 11vw, 128px);
+  height: clamp(96px, 11vw, 128px);
+  filter: drop-shadow(0 6px 16px rgba(0,0,0,.12));
+  transition: transform .2s ease;
+}
+.algo-card:hover .algo-icon{ transform: translateY(-2px); }
+
+/* Icono SFS */
+.icon-sfs .sfs-node{
+  fill: #fff; stroke: var(--primary); stroke-width: 2;
+}
+.icon-sfs .sfs-line{
+  fill: none; stroke: var(--primary); stroke-width: 2.5; stroke-linecap: round; opacity: .9;
+}
+.icon-sfs .sfs-block{
+  fill: rgba(108,63,160,.14); stroke: var(--primary); stroke-width: 1.6;
+}
+.icon-sfs .sfs-spine{ fill: none; stroke: var(--accent); stroke-width: 2.5; opacity: .9; }
+.icon-sfs .sfs-tip{ fill: var(--accent); }
+
+/* Icono Logistic */
+.icon-logit .logit-axis{ fill: none; stroke: rgba(0,0,0,.35); stroke-width: 2; stroke-linecap: round; }
+.icon-logit .logit-curve{ fill: none; stroke: var(--primary); stroke-width: 3; stroke-linecap: round; }
+.icon-logit .logit-dot{ fill: var(--accent); }
+
+/* ===== Contenido de la tarjeta ===== */
+.algo-body{ display: grid; gap: .6rem; align-content: start; }
+.algo-title{
+  color: var(--primary-dark);
+  font-size: 1.35rem;           /* un toque más grande */
+  font-weight: 900;
+  letter-spacing: .2px;
+}
+.algo-lead{ font-weight: 600; opacity: .95; }
+.algo-text p{ margin: .2rem 0; line-height: 1.65; }
+
+/* Pills centradas */
+.algo-pill{
+  display: inline-block;
+  justify-self: center;         /* ✅ centradas */
+  padding: .42rem .75rem;
+  border-radius: 999px;
+  font-size: .95rem;
+  font-weight: 800;
+  color: #fff;
+  background: var(--primary);
+  box-shadow: 0 8px 18px rgba(108,63,160,.22);
+}
+.algo-pill--accent{
+  background: var(--accent);
+  box-shadow: 0 8px 18px rgba(255,51,102,.22);
+}
+
+/* ===== Acciones / navegación (estilo del sitio) ===== */
+.page-actions{
+  display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center;
+  margin: 2rem auto 0;
+}
+
+/* Variante ghost para hero-btn (reutiliza la base del sitio) */
+.hero-btn.hero-btn--ghost{
+  background: transparent;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.hero-btn.hero-btn--ghost:hover,
+.hero-btn.hero-btn--ghost:focus{
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ===== Animación utilitaria ===== */
+@keyframes fadeUp{
+  from{ opacity:0; transform: translateY(10px); }
+  to  { opacity:1; transform: translateY(0); }
+}

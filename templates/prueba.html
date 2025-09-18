@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ title or "Prueba · THE OTHER VERSION" }}</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='base.css', v=9) }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='prueba.css', v=5) }}" />
+  <script src="https://cdn.plot.ly/plotly-2.31.1.min.js"></script>
+
+  <!-- Override rápido para que el slider sea gris neutro -->
+  <style>
+    input[type="range"]{
+      -webkit-appearance: none; appearance: none;
+      width: 100%; height: 10px; border-radius: 999px;
+      background: #e6e6e6; outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb{
+      -webkit-appearance: none; appearance: none;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: #777; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.2); cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb{
+      width: 18px; height: 18px; border-radius: 50%;
+      background: #777; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.2); cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Portada de la sección -->
+  <header class="page-hero" role="banner" aria-label="Prueba el modelo">
+    <div class="page-hero__inner">
+      <h1 class="page-hero__title">Prueba el modelo</h1>
+      <p class="page-hero__subtitle">Elige el estado y completa solo las variables que ese modelo requiere.</p>
+    </div>
+  </header>
+
+  <main class="page-main" role="main">
+    <div class="container">
+
+      <!-- Errores -->
+      {% if errors and errors|length %}
+      <section class="result error">
+        <h2>Ups…</h2>
+        <ul>
+          {% for e in errors %}<li>{{ e }}</li>{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      <!-- Resultado -->
+      {% if result is not none %}
+      {% set _p = (prob_percent if prob_percent is not none else (result*100.0)) %}
+      <section class="result">
+        <h2>Probabilidad de exclusión digital</h2>
+        <p class="result-big">{{ '%.1f'|format(_p) }}%</p>
+
+        <!-- Gauge (semaforo clásico: verde/amarillo/rojo) -->
+        <div id="gaugeProb" style="max-width:700px;margin:0 auto;"></div>
+
+        <!-- Importancia con signo (no absoluto) -->
+        {% if importance_data and importance_data|length %}
+        <h3 class="plot-subtitle">Importancia de las variables</h3>
+        <div id="barImp" style="max-width:900px;margin:1rem auto 0;"></div>
+        {% endif %}
+      </section>
+
+      <!-- JSON seguro para el JS -->
+      <script id="plot-config" type="application/json">
+        {{ plot_config|tojson }}
+      </script>
+
+      <script>
+        const cfgEl = document.getElementById('plot-config');
+        const cfg   = cfgEl ? JSON.parse(cfgEl.textContent) : {prob: 0, importance: []};
+        const prob  = Number(cfg.prob) || 0;
+
+        // ---- GAUGE (regresado al estilo anterior) ----
+        const gaugeData = [{
+          type: "indicator",
+          mode: "gauge+number",
+          value: prob,
+          number: { suffix: "%", valueformat: ".1f" },
+          gauge: {
+            axis: { range: [0, 100] },
+            bar: { thickness: 0.3 },
+            steps: [
+              { range: [0, 33], color: "#2ecc71" },
+              { range: [33, 66], color: "#f1c40f" },
+              { range: [66, 100], color: "#e74c3c" }
+            ]
+          }
+        }];
+        Plotly.newPlot("gaugeProb", gaugeData, {
+          margin: { t: 10, b: 10, l: 10, r: 10 }
+        }, { displayModeBar: false });
+
+        // ---- BARRAS (coeficiente con signo) ----
+        const imps = Array.isArray(cfg.importance) ? cfg.importance : [];
+        if (imps.length) {
+          const labels = imps.map(d => d.label);
+          const values = imps.map(d => d.coef); // CON SIGNO
+
+          // Colores por signo (positivo = aumenta prob -> rojo; negativo = baja prob -> verde)
+          const colors = values.map(v => v >= 0 ? "#e74c3c" : "#2ecc71");
+
+          Plotly.newPlot("barImp", [{
+            type: "bar",
+            x: values,
+            y: labels,
+            orientation: "h",
+            marker: { color: colors },
+            hovertemplate: "%{y}: %{x:.4f}<extra></extra>"
+          }], {
+            margin: { l: 160, r: 30, t: 10, b: 40 },
+            xaxis: {
+              title: "Coeficiente",
+              zeroline: true,
+              zerolinewidth: 2,
+              zerolinecolor: "rgba(0,0,0,.35)",
+              gridcolor: "rgba(0,0,0,.06)"
+            },
+            yaxis: { automargin: true }
+          }, { displayModeBar: false });
+        }
+      </script>
+      {% endif %}
+
+      <!-- Selector de modelo (GET: refresca campos) -->
+      <section class="form-card">
+        <form method="get" action="{{ url_for('prueba') }}" class="model-form">
+          <div class="form-row">
+            <label for="modelo">Estado</label>
+            <select id="modelo" name="modelo" onchange="this.form.submit()">
+              <option hidden value="">Elige un estado</option>
+              {% for m in models %}
+              <option value="{{ m }}" {% if chosen==m %}selected{% endif %}>{{ m }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </form>
+
+        <!-- Form de valores (POST) solo si hay schema -->
+        {% if schema %}
+        <form method="post" action="{{ url_for('prueba') }}" class="model-form" novalidate>
+          <input type="hidden" name="modelo" value="{{ chosen }}">
+          <div class="form-grid">
+            {% for f in schema %}
+              <div class="form-row">
+                <label for="{{ f.name }}">{{ f.label }}</label>
+
+                {% if f.type == 'select' and f.choices %}
+                  <select id="{{ f.name }}" name="{{ f.name }}" required>
+                    <option hidden value="">Elige una opción</option>
+                    {% for code, text in f.choices.items() %}
+                    <option value="{{ code }}" {% if user_vals[f.name]|string == code|string %}selected{% endif %}>
+                      {{ text }}
+                    </option>
+                    {% endfor %}
+                  </select>
+                  {% if f.hint %}<small class="hint">{{ f.hint }}</small>{% endif %}
+
+                {% elif f.type == 'range' %}
+                  <div class="range-wrap">
+                    <input
+                      type="range"
+                      id="{{ f.name }}"
+                      name="{{ f.name }}"
+                      min="{{ f.min if f.min is not none else 0 }}"
+                      max="{{ f.max if f.max is not none else 100 }}"
+                      step="{{ f.step or 1 }}"
+                      value="{{ (user_vals[f.name] if user_vals and user_vals[f.name] != '' else (f.min if f.min is not none else 0)) }}"
+                      oninput="document.getElementById('{{ f.name }}_out').value=this.value"
+                    />
+                    <output id="{{ f.name }}_out" class="range-value">
+                      {{ (user_vals[f.name] if user_vals and user_vals[f.name] != '' else (f.min if f.min is not none else 0)) }}
+                    </output>
+                  </div>
+                  <div class="range-minmax">
+                    <span>{{ f.min if f.min is not none else 0 }}</span>
+                    <span>{{ f.max if f.max is not none else 100 }}</span>
+                  </div>
+
+                {% else %}
+                  <input
+                    type="number"
+                    id="{{ f.name }}"
+                    name="{{ f.name }}"
+                    {% if f.step %}step="{{ f.step }}"{% else %}step="any"{% endif %}
+                    {% if f.min is not none %}min="{{ f.min }}"{% endif %}
+                    {% if f.max is not none %}max="{{ f.max }}"{% endif %}
+                    inputmode="{{ f.inputmode }}"
+                    placeholder="{{ f.placeholder }}"
+                    value="{{ user_vals[f.name] if user_vals else '' }}"
+                    required
+                  />
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+          <button type="submit" class="hero-btn submit-btn">Calcular probabilidad</button>
+        </form>
+        {% endif %}
+      </section>
+
+      <!-- Pista del orden de variables -->
+      {% if schema %}
+      <p class="features-hint">
+        Orden de variables para este modelo:
+        <strong>
+          {% for f in schema -%}
+            {{ f.name }}{% if not loop.last %}, {% endif %}
+          {%- endfor %}
+        </strong>
+      </p>
+      {% endif %}
+
+      <!-- Acciones / navegación -->
+      <section class="page-actions">
+        <a href="{{ url_for('home') }}" class="nav-btn">Volver al inicio</a>
+        <a href="{{ url_for('objetivo') }}" class="nav-btn nav-btn--ghost">Objetivo</a>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <p>&copy; 2025 THE OTHER VERSION · “Lo personal es político”.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

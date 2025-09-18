@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ title or "Insights del modelo · THE OTHER VERSION" }}</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='base.css', v=9) }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='insights.css', v=2) }}" />
+</head>
+<body>
+
+  <!-- Portada -->
+  <header class="page-hero" role="banner" aria-label="Insights del modelo">
+    <div class="page-hero__inner">
+      <h1 class="page-hero__title">Insights del modelo</h1>
+      <p class="page-hero__subtitle">Metodología empleada para identificar variables y estimar el riesgo.</p>
+    </div>
+  </header>
+
+  <main class="page-main" role="main">
+    <div class="container">
+
+      <!-- Doble sección -->
+      <section class="insights-grid" aria-label="Metodología del modelado">
+        <!-- Card 1: SFS -->
+        <article class="algo-card">
+          <div class="algo-media">
+            <!-- Icono: Selección hacia delante -->
+            <svg class="algo-icon icon-sfs" viewBox="0 0 96 96" aria-hidden="true">
+              <!-- nodos -->
+              <circle cx="18" cy="24" r="6" class="sfs-node"/>
+              <circle cx="18" cy="48" r="6" class="sfs-node"/>
+              <circle cx="18" cy="72" r="6" class="sfs-node"/>
+              <!-- flechas hacia la derecha -->
+              <path d="M30 24 H54" class="sfs-line"/>
+              <path d="M30 48 H54" class="sfs-line"/>
+              <path d="M30 72 H54" class="sfs-line"/>
+              <!-- bloques destino -->
+              <rect x="56" y="18" width="22" height="16" rx="4" class="sfs-block"/>
+              <rect x="56" y="42" width="22" height="16" rx="4" class="sfs-block"/>
+              <rect x="56" y="66" width="22" height="16" rx="4" class="sfs-block"/>
+              <!-- flecha principal -->
+              <path d="M44 10 L44 86" class="sfs-spine"/>
+              <path d="M44 10 L50 16 L38 16 Z" class="sfs-tip"/>
+            </svg>
+          </div>
+
+          <div class="algo-body">
+            <h2 class="algo-title">Selección hacia delante (SFS)</h2>
+            <p class="algo-lead">
+              Procedimiento iterativo que comienza con un modelo vacío y agrega variables una a una,
+              maximizando una métrica de desempeño en cada paso.
+            </p>
+
+            <div class="algo-pill">Exploración de variables</div>
+
+            <div class="algo-text">
+              <p>
+                Partimos del conjunto completo de candidatos (p. ej. <em>EDAD, DOMINIO, TLOC, ESTRATO, SEXO, NIVEL</em>)
+                y evaluamos combinaciones agregando la característica que más mejora la
+                <strong>métrica objetivo</strong> (AUC/F1/accuracy, según el caso).
+              </p>
+              <p>
+                El resultado es un subconjunto parsimonioso de variables
+                que explica mejor el riesgo de exclusión digital en cada estado.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Logistic Regression -->
+        <article class="algo-card">
+          <div class="algo-media">
+            <!-- Icono: Regresión logística (curva sigmoide) -->
+            <svg class="algo-icon icon-logit" viewBox="0 0 96 96" aria-hidden="true">
+              <!-- ejes -->
+              <path d="M14 78 H86" class="logit-axis"/>
+              <path d="M14 78 V10" class="logit-axis"/>
+              <!-- sigmoide -->
+              <path d="M16 76 C 32 76, 36 60, 48 48 S 76 20, 88 18" class="logit-curve"/>
+              <!-- puntos -->
+              <circle cx="36" cy="62" r="3" class="logit-dot"/>
+              <circle cx="52" cy="48" r="3" class="logit-dot"/>
+              <circle cx="70" cy="32" r="3" class="logit-dot"/>
+            </svg>
+          </div>
+
+          <div class="algo-body">
+            <h2 class="algo-title">Regresión logística</h2>
+            <p class="algo-lead">
+              Modelo probabilístico que utiliza la función sigmoide para estimar la
+              probabilidad de pertenecer a la clase positiva (exclusión digital).
+            </p>
+
+            <div class="algo-pill algo-pill--accent">Estimación de probabilidad</div>
+
+            <div class="algo-text">
+              <p>
+                Con las variables significativas halladas por SFS, ajustamos una
+                <strong>regresión logística</strong> por estado, obteniendo coeficientes interpretables por signo y magnitud.
+              </p>
+              <p>
+                La predicción final se expresa como probabilidad en %, consistente con el semáforo:
+                verde (&lt; 33%), amarillo (33–66%), rojo (&ge; 66%).
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Acciones (estilo consistente con el sitio) -->
+      <section class="page-actions">
+        <a href="{{ url_for('home') }}" class="hero-btn">Volver al inicio</a>
+        <a href="{{ url_for('prueba') }}" class="hero-btn hero-btn--ghost">Probar el modelo</a>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <p>&copy; 2025 THE OTHER VERSION · “Lo personal es político”.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

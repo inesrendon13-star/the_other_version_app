@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ title or "THE OTHER VERSION" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='base.css', v=9) }}" />
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero" role="region" aria-label="Sección destacada">
+    <div class="hero-inner">
+      <!-- Logo -->
+      <img
+        class="hero-logo"
+        src="/static/images/TOV_logo.png"
+        alt="Logo de THE OTHER VERSION"
+        width="360" height="360"
+        decoding="async" loading="eager"
+      />
+
+      <!-- Texto -->
+      <h2 class="hero-title">THE OTHER VERSION</h2>
+      <p class="hero-subtitle">Modelo de predicción de exclusión digital en mujeres mexicanas</p>
+
+      <!-- Navegación -->
+      <nav class="hero-nav" role="navigation" aria-label="Secciones destacadas">
+        <a href="{{ url_for('objetivo') }}" class="hero-btn">Objetivo</a>
+        <a href="{{ url_for('insights') }}" class="hero-btn">Insights del modelo</a>
+        <a href="{{ url_for('semaforo') }}" class="hero-btn">Semáforo</a>
+        <a href="{{ url_for('prueba') }}" class="hero-btn">¡Prueba el modelo!</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content" role="main">
+    <div class="container">
+        <!-- Bloque Inspiración -->
+        <section id="inspiracion" class="inspiration-section">
+        <h3 class="inspiration-title">INSPIRACIÓN</h3>
+
+        <!-- Descripción -->
+        <div class="inspiration-card">
+            <h4 class="inspiration-subtitle">Culturas algorítmicas</h4>
+            <p>
+                A partir de lo abordado por Gabriela Elisa Sued, en su revisión de Culturas Algorítmicas, donde señala la composición social de los algoritmos con los que convivimos como usuario la mayor parte del tiempo, exploramos los problemas de la visibilidad y los sesgos algorítmicos. Sued (2022) menciona que los sesgos se refuerzan si las personas encargadas de producir estos algoritmos son además personas hegemónicas cuya visión del mundo se traslada automáticamente al diseño del sistema a veces de forma inconsciente, pero también como fruto de la experiencia personal, el sesgo, es inherente al ser humano, por lo tanto, al código.
+            </p>
+        </div>
+
+        <!-- Objetivo -->
+        <div class="inspiration-card">
+            <h4 class="inspiration-subtitle">Feminismo y cibercultura</h4>
+            <p>
+            La mirada feminista a la cibercultura ha producido información indispensable sobre la brecha digital de género en algunos países, esto es, sobre las diferencias entre hombres y mujeres en el acceso a las tecnologías digitales. El acceso a internet involucra dos cuestiones fundamentales para las mujeres, particularmente, para las mujeres en condiciones de vulnerabilidad de clase o raza: el número y la forma de acceso (Natansohn, Graciela y Mônica Paz 2019).
+
+            La cultura digital hegemónica perfila un "usuario modelo" para las TIC: un sujeto (blanco) con total dominio corporal, emocional y cognitivo, con tiempo para usar, jugar, aprender, con competencias lingüísticas múltiples. (Natansohn, Graciela y Mônica Paz 2019).
+            </p>
+        </div>
+        </section>
+    </div>
+    </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <p>2025 THE OTHER VERSION · "Lo personal es político".</p>
+    </div>
+  </footer>
+
+</body>
+</html>
